@@ -1,4 +1,27 @@
 import math, time
+from enum import IntEnum
+import math
+import random
+
+class FloatClass(IntEnum):
+    Nav =  0x00   # Null and Void
+    Nil =  0x01   # Not in Listing
+    Inf = -0x01   # Indexed Numeric Factor
+    NaN = -0x00   # Not-a-Number
+
+def zeroth_op(x: float) -> float:
+    if x == 0:
+        return FloatClass.Nav
+    if math.isnan(x):
+        return FloatClass.NaN
+    if math.isinf(x):
+        return FloatClass.Inf
+    return math.copysign(abs(x) ** abs(x), x)
+
+def zeroth_noise(seed=None):
+    random.seed(seed)
+    r = random.random()
+    return zeroth_op(r - 0.5)
 
 class Zeroth:
     def __init__(self):
