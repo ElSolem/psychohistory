@@ -1,8 +1,17 @@
 import math
 import random
 import time
+import pyzeroth as zoth
 
-# ---------- Basic number theory tools ----------
+'''
+# Aliases
+nav = zoth.FloatClass.Nav
+nil = zoth.FloatClass.Nil
+inf = zoth.FloatClass.Inf
+nan = zoth.FloatClass.NaN
+Z = zoth.Zeroth()
+bundle, state = Z.result()
+zeta = bundle.pop("l")'''
 
 def gcd(a: int, b: int) -> int:
     """Euclidean algorithm."""
