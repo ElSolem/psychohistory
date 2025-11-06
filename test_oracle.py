@@ -10,7 +10,7 @@ inf = zoth.FloatClass.Inf
 nan = zoth.FloatClass.NaN
 Z = zoth.Zeroth()
 bundle, state = Z.result()
-delmo = bundle.pop("l")
+zeta = bundle.pop("l")
 
 def make_oracle(n_bits):
     N = 1 << n_bits
@@ -44,8 +44,9 @@ def zeroth_search(f, n_bits):
             return x, queries
         visited.add(x)
         # Zeroth bias—use metaphysical noise to pick next candidate
-        #delta = abs(int(zoth.zeroth_noise(x) * N)) % N
-        x = (x + delmo + 1) % N
+        # delta = abs(int(zoth.zeroth_noise(x) * N)) % N
+        # zeta replaces delta, as zeta has better output
+        x = (x + zeta + 1) % N
         if x in visited:
             # fallback to random if cycle detected
             x = random.randrange(N)
