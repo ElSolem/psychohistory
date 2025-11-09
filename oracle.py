@@ -51,7 +51,7 @@ def zeroth_search(f, n_bits):
             # fallback to random if cycle detected
             x = random.randrange(N)
 
-def run_trials(n_bits_list, trials=20):
+'''def run_trials(n_bits_list, trials=20):
     import numpy as np
     import time
 
@@ -102,4 +102,4 @@ plt.loglog([2**i for i in n], z_avg, 's-', label = 'zeroth')
 plt.xlabel('Problem size N')
 plt.ylabel('Average queries')
 plt.legend()
-plt.show()
+plt.show()'''
