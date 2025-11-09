@@ -92,7 +92,7 @@ def test_shor_on_list(N_list):
 
 def main():
     # classic toy semiprimes used in Shor demos
-    N_list = [15, 21, 33, 35, 39, 55, 77, 91, 187, 299]
+    N_list = [15, 21, 33, 35, 39, 55, 77, 91, 187, 299, 365, 512, 750, 1000]
     test_shor_on_list(N_list)
 
 

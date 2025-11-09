@@ -51,7 +51,7 @@ def zeroth_search(f, n_bits):
             # fallback to random if cycle detected
             x = random.randrange(N)
 
-'''def run_trials(n_bits_list, trials=20):
+def run_trials(n_bits_list, trials=20):
     import numpy as np
     import time
 
@@ -89,15 +89,15 @@ def zeroth_search(f, n_bits):
         zeroth_tpq.append(np.mean(ztpq))
 
         print(f"{n_bits:2d} bits | "
-              f"classical = {np.mean(cf):8.2f} ({np.mean(ctpq)*1e6:8.3f} µs/q) | "
-              f"zeroth = {np.mean(zf):8.2f} ({np.mean(ztpq)*1e6:8.3f} µs/q)")
+              f"(classical = {np.mean(cf):8.2f}={np.mean(ctpq)*1e6:8.2f} µs/q) | "
+              f"(zeroth = {np.mean(zf):8.2f}={np.mean(ztpq)*1e6:8.2f} µs/q)")
 
     return n_bits_list, classical_avg, zeroth_avg, classical_tpq, zeroth_tpq
 
 import matplotlib.pyplot as plt
 
 n, c_avg, z_avg, c_tpq, z_tpq = run_trials([6, 8, 10, 12, 14, 16, 18, 20])
-plt.loglog([2**i for i in n], c_avg, 'o-', label = 'classical')
+'''plt.loglog([2**i for i in n], c_avg, 'o-', label = 'classical')
 plt.loglog([2**i for i in n], z_avg, 's-', label = 'zeroth')
 plt.xlabel('Problem size N')
 plt.ylabel('Average queries')
